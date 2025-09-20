@@ -1,0 +1,13 @@
+services:
+  packaging-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: packaging-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - JWT_SECRET=jwt_secret_key
+    restart: unless-stopped
